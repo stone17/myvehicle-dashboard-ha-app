@@ -1,0 +1,37 @@
+name: Update version
+
+# Offers new dashboard images to Home Assistant users: writes the version of the latest image to
+# dashboard_for_toyota/config.yaml. The dashboard's own daily image build starts at 05:17 UTC.
+on:
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-version
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version of the latest image
+        run: python3 .github/scripts/update_version.py
+
+      - name: Commit a new version
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "No new version."
+            exit 0
+          fi
+          version=$(sed -nE 's/^version: "([^"]+)"$/\1/p' dashboard_for_toyota/config.yaml)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update to $version" -- dashboard_for_toyota/config.yaml dashboard_for_toyota/CHANGELOG.md
+          git push

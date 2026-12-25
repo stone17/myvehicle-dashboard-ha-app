@@ -1,0 +1,26 @@
+# https://developers.home-assistant.io/docs/apps/configuration
+name: Dashboard for Toyota Vehicles
+# Also the tag of the Docker image. Updated by .github/workflows/update-version.yml.
+version: "0.7.1"
+# Never change the slug: Home Assistant would treat it as a different app.
+slug: dashboard_for_toyota
+description: Live status, trip history and driving statistics for your Toyota
+url: https://github.com/stone17/myvehicle-dashboard-for-toyota
+image: ghcr.io/stone17/myvehicle-dashboard-for-toyota
+arch:
+  - amd64
+  - aarch64
+ports:
+  8000/tcp: 8000
+webui: http://[HOST]:[PORT:8000]
+# Stops the app during a backup, so the database is copied in a consistent state.
+backup: cold
+environment:
+  APP_DATA_DIR: /data
+  APP_INSTALL_CHANNEL: addon
+options:
+  require_login: true
+  reset_accounts: false
+schema:
+  require_login: bool
+  reset_accounts: bool

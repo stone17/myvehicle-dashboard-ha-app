@@ -1,0 +1,9 @@
+configuration:
+  require_login:
+    name: "Anmeldung verlangen"
+    description: "Fragt nach einem Dashboard-Konto. Wenn dies ausgeschaltet ist, kann jeder in Ihrem Netzwerk Ihre Fahrten und den Standort Ihres Autos sehen, und die Fernsteuerung ist nicht verfügbar. Starten Sie die App nach einer Änderung neu."
+  reset_accounts:
+    name: "Konten zurücksetzen"
+    description: "Passwort vergessen? Schalten Sie dies ein und starten Sie die App neu, um alle Dashboard-Konten zu löschen, und legen Sie dann ein neues an. Fahrten und Einstellungen bleiben erhalten. Schalten Sie es danach wieder aus."
+network:
+  8000/tcp: "Weboberfläche"

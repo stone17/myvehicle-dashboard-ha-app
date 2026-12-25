@@ -1,0 +1,9 @@
+configuration:
+  require_login:
+    name: "Exiger une connexion"
+    description: "Demande un compte du tableau de bord. Si cette option est désactivée, toute personne sur votre réseau peut voir vos trajets et la position de votre voiture, et le contrôle à distance n'est pas disponible. Redémarrez l'application après une modification."
+  reset_accounts:
+    name: "Réinitialiser les comptes"
+    description: "Mot de passe oublié ? Activez cette option et redémarrez l'application pour supprimer tous les comptes du tableau de bord, puis créez-en un nouveau. Les trajets et les paramètres sont conservés. Désactivez-la ensuite."
+network:
+  8000/tcp: "Interface web"

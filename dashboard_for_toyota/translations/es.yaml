@@ -1,0 +1,9 @@
+configuration:
+  require_login:
+    name: "Exigir inicio de sesión"
+    description: "Pide una cuenta del panel. Si está desactivado, cualquiera en su red puede ver sus viajes y la ubicación de su coche, y el control remoto no está disponible. Reinicie la aplicación después de un cambio."
+  reset_accounts:
+    name: "Restablecer cuentas"
+    description: "¿Ha olvidado su contraseña? Active esta opción y reinicie la aplicación para eliminar todas las cuentas del panel y, después, cree una nueva. Los viajes y los ajustes se conservan. Desactívela al terminar."
+network:
+  8000/tcp: "Interfaz web"

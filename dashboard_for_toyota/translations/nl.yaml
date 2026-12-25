@@ -1,0 +1,9 @@
+configuration:
+  require_login:
+    name: "Aanmelden verplicht"
+    description: "Vraagt om een dashboardaccount. Als dit uit staat, kan iedereen in je netwerk je ritten en de locatie van je auto zien, en is bediening op afstand niet beschikbaar. Herstart de app na een wijziging."
+  reset_accounts:
+    name: "Accounts resetten"
+    description: "Wachtwoord vergeten? Zet dit aan en herstart de app om alle dashboardaccounts te verwijderen, en maak daarna een nieuw account aan. Ritten en instellingen blijven behouden. Zet het daarna weer uit."
+network:
+  8000/tcp: "Webinterface"
