@@ -38,7 +38,7 @@ The dashboard publishes its data over MQTT. You need an MQTT broker, such as the
     - Host: `core-mosquitto`
     - Port: `1883`
     - Username and password: those of a Home Assistant user. It is best to create a separate user for this.
-3.  Turn on **Home Assistant extras**. This adds long-term statistics and an online/offline status.
+3.  Make sure **Home Assistant extras** is on. This adds long-term statistics and an online/offline status.
 4.  Choose the sensors to publish and save.
 
 The entities then appear in Home Assistant automatically. The [Home Assistant guide](https://github.com/stone17/myvehicle-dashboard-for-toyota/blob/main/docs/home-assistant.md) lists them all and has example automations.
