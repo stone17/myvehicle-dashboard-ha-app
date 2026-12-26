@@ -51,9 +51,11 @@ Home Assistant tells you when an update is available. Versions with a fourth num
 
 All data of the dashboard is part of the app's Home Assistant backup: trips, settings, accounts and your encrypted Toyota login. The key for that encryption is included as well, so keep your backups safe. The app stops for a moment while it is being backed up.
 
+From version 0.8.0 on, the dashboard saves a copy of its database before you import another one. These *Saved Copies* are not part of the backup, because they would only make it larger. After you restore a backup, the list of copies is empty.
+
 ## Already Running the Dashboard in Docker?
 
-Use one or the other. Two running at once fetch the same data from Toyota twice and overwrite each other's MQTT messages. The app starts with an empty database, but it can fetch your past trips from Toyota again.
+Use one or the other. Two running at once fetch the same data from Toyota twice and overwrite each other's MQTT messages. The app starts with an empty database. From version 0.8.0 on, you can take your trips and readings with you: click **Export Database** under **Settings → Database** in the old dashboard, then **Import Database** in the app. Settings, passwords and accounts are not included, so set them up again.
 
 ## Help
 

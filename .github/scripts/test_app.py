@@ -5,6 +5,7 @@ import json
 import shutil
 import struct
 import urllib.error
+from pathlib import PurePosixPath
 
 import pytest
 import yaml
@@ -73,6 +74,14 @@ def test_unusable_registry_answer_changes_nothing(files, source):
 def test_versions_are_compared_as_numbers():
     versions = ["0.7.1", "0.7.1.1", "0.7.1.2", "0.7.1.10", "0.7.2", "0.10.0"]
     assert sorted(reversed(versions), key=version_key) == versions
+
+
+def test_only_the_database_copies_are_left_out_of_backups():
+    """The Supervisor tests each item's full path like this, and skips a matching folder with its content."""
+    data_dir = PurePosixPath("/data/apps/data/1234_dashboard_for_toyota")
+    patterns = load(APP_DIR / "config.yaml")["backup_exclude"]
+    items = ["database_copies", "mytoyota.db", "user_config.yaml", "secrets.key", "credentials.json", "options.json"]
+    assert [item for item in items if any((data_dir / item).match(p) for p in patterns)] == ["database_copies"]
 
 
 def test_app_config():
