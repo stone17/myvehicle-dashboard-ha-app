@@ -15,7 +15,7 @@ You need Home Assistant OS on `amd64` or `aarch64` (e.g. a Raspberry Pi 4 or 5).
     Or open the app store in Home Assistant, choose **Repositories** in the menu at the top right and enter `https://github.com/stone17/myvehicle-dashboard-ha-app`.
 
 2.  Install **Dashboard for Toyota Vehicles** and start it.
-3.  Click **Open Web UI** and create your admin account.
+3.  Click **Open Web UI** (or turn on **Show in sidebar**) and enter your Toyota connected services credentials under **Settings**.
 
 The [documentation](dashboard_for_toyota/DOCS.md) explains the first setup, MQTT and the options. It is also on the app's **Documentation** tab in Home Assistant.
 

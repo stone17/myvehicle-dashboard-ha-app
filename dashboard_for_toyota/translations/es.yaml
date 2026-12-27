@@ -1,9 +1,9 @@
 configuration:
   require_login:
     name: "Exigir inicio de sesión"
-    description: "Pide una cuenta del panel. Si está desactivado, cualquiera en su red puede ver sus viajes y la ubicación de su coche, y el control remoto no está disponible. Reinicie la aplicación después de un cambio."
+    description: "Protege el acceso directo por puerto de red con cuentas del panel (Ingress dentro de Home Assistant usa siempre su inicio de sesión de Home Assistant). Si está desactivado, el control remoto del vehículo se deshabilita y un puerto de red activo no pide inicio de sesión. Reinicie la aplicación después de un cambio."
   reset_accounts:
     name: "Restablecer cuentas"
-    description: "¿Ha olvidado su contraseña? Active esta opción y reinicie la aplicación para eliminar todas las cuentas del panel y, después, cree una nueva. Los viajes y los ajustes se conservan. Desactívela al terminar."
+    description: "¿Ha olvidado la contraseña del acceso directo por puerto? Active esta opción y reinicie la aplicación para eliminar todas las cuentas locales del panel. Los viajes y los ajustes se conservan. Desactívela al terminar."
 network:
-  8000/tcp: "Interfaz web"
+  8000/tcp: "Interfaz web directa (opcional; déjelo vacío para usar solo Home Assistant Ingress)"

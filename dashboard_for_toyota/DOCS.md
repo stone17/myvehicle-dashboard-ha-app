@@ -2,32 +2,31 @@
 
 ## First Setup
 
-1.  Start the app and click **Open Web UI**.
-2.  Create your admin account. This account is only for the dashboard; it has nothing to do with your Home Assistant or Toyota login. Do this right after the first start, because the first visitor gets to create it.
-3.  Go to **Settings → Credentials Management** and enter the username and password of your Toyota connected services account.
-4.  To load your past trips, open **Trip History** and click **Fetch All** under *Backfill Trip History*.
+1.  Start the app and click **Open Web UI** (you can also turn on **Show in sidebar**). Home Assistant opens the dashboard inside its own interface and handles the login automatically, so no separate dashboard account is needed.
+2.  Go to **Settings → Credentials Management** and enter the username and password of your Toyota connected services account.
+3.  To load your past trips, open **Trip History** and click **Fetch All** under *Backfill Trip History*.
 
 ## Options
 
 Change these on the app's **Configuration** tab, then restart the app.
 
+### Port (direct access outside Home Assistant)
+
+Off by default, because **Open Web UI** and the sidebar open the dashboard through Home Assistant (Ingress) without exposing a port on your network. If you also want to reach the dashboard directly in a browser (for example `http://homeassistant.local:8000`), enter a port such as `8000` under **Network** on the **Configuration** tab. When you open that port for the first time, create a dashboard admin account (separate from your Home Assistant and Toyota logins).
+
 ### Require login
 
-On by default. The dashboard has its own port, which Home Assistant's login does not protect. If you turn this off, anyone in your network can see your trips and the location of your car. Remote control of the car (locks, climate) is not available without a login.
+On by default. Protects the optional direct network port with dashboard user accounts, and is required for remote control of the car (locks, climate). If you turn this off, remote control is disabled and anyone who can reach an enabled network port can see your trips and the location of your car.
 
 ### Reset accounts
 
-Use this if you forgot the password of the only admin account:
+Use this if you enabled the direct network port and forgot the password of the only dashboard admin account:
 
 1.  Turn it on and restart the app. This deletes all dashboard accounts. Your trips and settings are kept.
-2.  Open the web UI and create a new admin account right away.
+2.  Open the direct port in your browser and create a new admin account right away (or manage accounts through **Open Web UI → Settings → Dashboard Access & Security**).
 3.  Turn the option off again.
 
 It only acts once each time you turn it on, so nothing happens if you forget the last step.
-
-### Port
-
-The dashboard uses port 8000. If another app already uses it, choose a different one under **Network** on the **Configuration** tab.
 
 ## Showing the Car in Home Assistant
 

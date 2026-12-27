@@ -1,9 +1,9 @@
 configuration:
   require_login:
     name: "Require login"
-    description: "Ask for a dashboard account. If this is off, anyone in your network can see your trips and the location of your car, and remote control is not available. Restart the app after a change."
+    description: "Protects direct network port access with dashboard accounts (Ingress inside Home Assistant always uses your Home Assistant login). If this is off, remote vehicle control is disabled and an enabled network port needs no login. Restart the app after a change."
   reset_accounts:
     name: "Reset accounts"
-    description: "Forgot your password? Turn this on and restart the app to delete all dashboard accounts, then create a new one. Trips and settings are kept. Turn it off again afterwards."
+    description: "Forgot the password for direct port access? Turn this on and restart the app to delete all local dashboard accounts. Trips and settings are kept. Turn it off again afterwards."
 network:
-  8000/tcp: "Web interface"
+  8000/tcp: "Direct web interface (optional; leave empty to use Home Assistant Ingress only)"

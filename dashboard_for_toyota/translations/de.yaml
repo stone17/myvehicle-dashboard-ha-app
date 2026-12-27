@@ -1,9 +1,9 @@
 configuration:
   require_login:
     name: "Anmeldung verlangen"
-    description: "Fragt nach einem Dashboard-Konto. Wenn dies ausgeschaltet ist, kann jeder in Ihrem Netzwerk Ihre Fahrten und den Standort Ihres Autos sehen, und die Fernsteuerung ist nicht verfügbar. Starten Sie die App nach einer Änderung neu."
+    description: "Schützt den direkten Netzwerk-Port mit Dashboard-Konten (Ingress in Home Assistant nutzt immer Ihre Home-Assistant-Anmeldung). Wenn dies ausgeschaltet ist, ist die Fahrzeug-Fernsteuerung deaktiviert und ein freigegebener Port verlangt keine Anmeldung. Starten Sie die App nach einer Änderung neu."
   reset_accounts:
     name: "Konten zurücksetzen"
-    description: "Passwort vergessen? Schalten Sie dies ein und starten Sie die App neu, um alle Dashboard-Konten zu löschen, und legen Sie dann ein neues an. Fahrten und Einstellungen bleiben erhalten. Schalten Sie es danach wieder aus."
+    description: "Passwort für den direkten Port-Zugriff vergessen? Schalten Sie dies ein und starten Sie die App neu, um alle lokalen Dashboard-Konten zu löschen. Fahrten und Einstellungen bleiben erhalten. Schalten Sie es danach wieder aus."
 network:
-  8000/tcp: "Weboberfläche"
+  8000/tcp: "Direkte Weboberfläche (optional; leer lassen, um nur Home Assistant Ingress zu nutzen)"
