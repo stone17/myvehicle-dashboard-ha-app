@@ -1,0 +1,67 @@
+#include <tunables/global>
+
+profile dashboard_for_toyota flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/python>
+
+  # Minimal file-ownership capabilities for atomic 0600 account/secret writes in /data
+  capability chown,
+  capability dac_override,
+  capability fowner,
+  capability fsetid,
+
+  # Container lifecycle and process management signals (docker-init, uvicorn, cold backups)
+  signal (send, receive),
+
+  # HTTP server, outbound HTTPS (Toyota/geocoding/weather/GitHub), MQTT, DNS and glibc netlink lookup
+  network unix stream,
+  network unix dgram,
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network netlink raw,
+  deny network inet raw,
+  deny network inet6 raw,
+  deny network packet,
+
+  # Docker init (init: true) and Python / Uvicorn runtime
+  /init rix,
+  /dev/init rix,
+  /sbin/docker-init rix,
+  /usr/libexec/docker/docker-init rix,
+  /usr/local/bin/uvicorn rix,
+  /usr/local/bin/python* rix,
+  /bin/** rix,
+  /usr/bin/** rix,
+
+  # Native C/Rust Python extension modules installed in /usr/local/lib (cryptography, uvloop, SQLAlchemy, PyYAML)
+  /usr/local/lib/** mr,
+
+  # Hardening: forbid modifying procfs, sysfs or the shipped application code
+  deny /proc/** wl,
+  deny /sys/** wl,
+  deny /app/** wl,
+
+  # Read-only access to the image and container configuration
+  / r,
+  /app/ r,
+  /app/** r,
+  /usr/** r,
+  /etc/** r,
+  /proc/ r,
+  /proc/** r,
+  /sys/fs/cgroup/** r,
+
+  # Persistent app data (/data) and ephemeral runtime storage
+  /data/ rwk,
+  /data/** rwkl,
+  /tmp/ rwk,
+  /tmp/** rwkl,
+  /run/ rwk,
+  /run/** rwkl,
+  /dev/shm/ rwk,
+  /dev/shm/** rwkl,
+  /dev/tty rw,
+}

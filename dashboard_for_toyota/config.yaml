@@ -10,9 +10,14 @@ image: ghcr.io/stone17/myvehicle-dashboard-for-toyota
 arch:
   - amd64
   - aarch64
+ingress: true
+ingress_port: 8000
+ingress_stream: true
+panel_icon: mdi:car
+panel_title: Toyota Dashboard
+# Off by default: Ingress needs no open port on the host. Users can still assign one under Network.
 ports:
-  8000/tcp: 8000
-webui: http://[HOST]:[PORT:8000]
+  8000/tcp: null
 # Stops the app during a backup, so the database is copied in a consistent state.
 backup: cold
 # The copies saved before a database import would only multiply the size of the backup.

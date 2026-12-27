@@ -2,6 +2,7 @@
 
 import io
 import json
+import re
 import shutil
 import struct
 import urllib.error
@@ -89,8 +90,76 @@ def test_app_config():
     assert config["environment"] == {"APP_DATA_DIR": "/data", "APP_INSTALL_CHANNEL": "addon"}
     assert config["options"] == {"require_login": True, "reset_accounts": False}
     assert config["options"].keys() == config["schema"].keys()
+    assert config["ingress"] is True
+    assert config["ingress_port"] == 8000
+    assert config["ingress_stream"] is True
+    assert config["ports"] == {"8000/tcp": None}
+    assert "webui" not in config
     assert config["version"] == AppFiles().version and AppFiles().image_repository
     assert f"## {config['version']}\n" in (APP_DIR / "CHANGELOG.md").read_text()
+
+
+def supervisor_security_rating(config: dict, has_apparmor_profile: bool) -> int:
+    """Mirrors Home Assistant Supervisor's rating_security() in supervisor/apps/utils.py."""
+    high_risk_caps = {
+        "BPF", "CHECKPOINT_RESTORE", "DAC_READ_SEARCH", "NET_ADMIN", "NET_RAW",
+        "PERFMON", "SYS_ADMIN", "SYS_MODULE", "SYS_PTRACE", "SYS_RAWIO",
+    }
+    rating = 5
+    if config.get("apparmor") is False:
+        rating -= 1
+    elif has_apparmor_profile:
+        rating += 1
+
+    ports = config.get("ports") or {}
+    if config.get("ingress"):
+        rating += 2
+    elif not config.get("host_network") and not any(port is not None for port in ports.values()):
+        rating += 2
+    elif config.get("auth_api"):
+        rating += 1
+
+    privileged = set(config.get("privileged") or [])
+    if (privileged & high_risk_caps) or config.get("kernel_modules"):
+        rating -= 1
+    if config.get("hassio_role") == "manager":
+        rating -= 1
+    elif config.get("hassio_role") == "admin":
+        rating -= 2
+    if config.get("host_network"):
+        rating -= 1
+    if config.get("host_pid"):
+        rating -= 2
+    if config.get("host_uts") and "SYS_ADMIN" in privileged:
+        rating -= 1
+    if config.get("docker_api") or config.get("full_access"):
+        rating = 1
+    return max(1, min(8, rating))
+
+
+def test_security_rating_reaches_maximum():
+    config = load(APP_DIR / "config.yaml")
+    has_profile = (APP_DIR / "apparmor.txt").is_file()
+    # Store view before install (7/8) and installed view with AppArmor loaded (8/8).
+    assert supervisor_security_rating(config, has_apparmor_profile=False) == 7
+    assert supervisor_security_rating(config, has_apparmor_profile=has_profile) == 8
+
+
+def test_apparmor_profile_matches_supervisor_and_runtime_requirements():
+    """Supervisor's adjust_profile requires exactly one top-level '^profile <name>' line."""
+    config = load(APP_DIR / "config.yaml")
+    profile_text = (APP_DIR / "apparmor.txt").read_text(encoding="utf-8")
+    top_profiles = re.findall(r"^profile ([^ ]+).*$", profile_text, flags=re.M)
+    assert top_profiles == [config["slug"]]
+    assert "#include <tunables/global>" in profile_text
+    assert profile_text.count("{") == profile_text.count("}") >= 1
+    # Native Python wheels in python:3.11-slim live in /usr/local/lib and need mmap exec ('m').
+    assert "/usr/local/lib/** mr," in profile_text
+    assert "/data/** rwkl," in profile_text
+    assert "deny /app/** wl," in profile_text
+    assert "network netlink raw," in profile_text
+    # An unqualified 'deny network raw,' would override 'network netlink raw,' and break glibc DNS.
+    assert "deny network raw," not in profile_text
 
 
 def test_translations_cover_all_options():
