@@ -1,7 +1,7 @@
 # https://developers.home-assistant.io/docs/apps/configuration
 name: Dashboard for Toyota Vehicles
 # Also the tag of the Docker image. Updated by .github/workflows/update-version.yml.
-version: "0.8.2"
+version: "0.9.0"
 # Never change the slug: Home Assistant would treat it as a different app.
 slug: dashboard_for_toyota
 description: Live status, trip history and driving statistics for your Toyota
