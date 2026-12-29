@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0
+
+- New dashboard version, see the [release notes](https://github.com/stone17/myvehicle-dashboard-for-toyota/releases/tag/v0.10.0).
+
 ## 0.9.0
 
 - New dashboard version, see the [release notes](https://github.com/stone17/myvehicle-dashboard-for-toyota/releases/tag/v0.9.0).
